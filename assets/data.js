@@ -399,8 +399,27 @@ window.SITE_DATA = {
   ],
   "teachers": [
     {
-      "name": "陳力老師",
+      "name": "陳育老師",
       "title": "數學科召集人",
+      "expertise": [
+        "數與代數",
+        "觀念釐清",
+        "師範體系",
+        "教材研發"
+      ],
+      "description": "教學經驗豐富，著重觀念釐清，深入淺出，讓孩子的數學迅速扎根。專精於「會魔法的算式」「邪惡的數字陷阱」等數與代數系列課程。",
+      "credentials": [
+        "台灣師範大學畢業",
+        "台北大型補習班名師",
+        "專精數與代數領域教學"
+      ],
+      "photo": "assets/teachers/chenyu.webp",
+      "lead": true,
+      "headline": "台灣師範大學畢業・台北大型補習班名師"
+    },
+    {
+      "name": "陳力老師",
+      "title": "數學教師",
       "expertise": [
         "趣味數學",
         "奧數競賽",
@@ -414,25 +433,7 @@ window.SITE_DATA = {
         "深耕趣味數學教育多年"
       ],
       "photo": "assets/teachers/chenli.webp",
-      "lead": true
-    },
-    {
-      "name": "陳育老師",
-      "title": "數學科召集人",
-      "expertise": [
-        "數與代數",
-        "觀念釐清",
-        "師範體系",
-        "教材研發"
-      ],
-      "description": "教學經驗豐富，著重觀念釐清，深入淺出，讓孩子的數學迅速扎根。專精於「會魔法的算式」「邪惡的數字陷阱」等數與代數系列課程。",
-      "credentials": [
-        "台灣師範大學畢業",
-        "台師大正統師範體系",
-        "專精數與代數領域教學"
-      ],
-      "photo": "assets/teachers/chenyu.webp",
-      "lead": true
+      "lead": false
     },
     {
       "name": "東龍老師",
@@ -547,6 +548,22 @@ window.SITE_DATA = {
         "專精跨領域數學整合"
       ],
       "photo": "assets/teachers/yaowen.webp",
+      "lead": false
+    },
+    {
+      "name": "黃祈老師",
+      "title": "數學教師",
+      "expertise": [
+        "空間與幾何",
+        "數學建模",
+        "工程思維"
+      ],
+      "description": "工程背景出身，習慣把複雜問題拆成結構、畫成圖像再求解。帶孩子用動手操作與圖表理解數學，看見數學在生活與工程中的實際用途。",
+      "credentials": [
+        "成功大學系統及船舶機電工程學系",
+        "擅長圖像化與建模式教學"
+      ],
+      "photo": "",
       "lead": false
     }
   ],
