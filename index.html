@@ -219,7 +219,7 @@
   $('#modal').onclick=e=>{if(e.target===$('#modal'))closeModal();};
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();});
 
-  const card=(t,lead)=>'<article class="tcard'+(lead?' lead':'')+'"><div class="tphoto">'+(t.photo?'<img src="'+t.photo+'" alt="'+esc(t.name)+'" loading="lazy">':'<span class="tinitial">'+esc(t.name.slice(0,1))+'</span>')+'</div><div class="tinfo"><div class="tname">'+esc(t.name)+(lead?'<span class="lead-badge">召集人</span>':'')+'</div><div class="thead">'+esc(t.credentials[0]||t.title)+'</div><p>'+esc(t.description)+'</p><div class="ttags">'+t.expertise.slice(0,4).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div></article>';
+  const card=(t,lead)=>'<article class="tcard'+(lead?' lead':'')+'"><div class="tphoto">'+(t.photo?'<img src="'+t.photo+'" alt="'+esc(t.name)+'" loading="lazy">':'<span class="tinitial">'+esc(t.name.slice(0,1))+'</span>')+'</div><div class="tinfo"><div class="tname">'+esc(t.name)+(lead?'<span class="lead-badge">召集人</span>':'')+'</div><div class="thead">'+esc(t.headline||t.credentials[0]||t.title)+'</div><p>'+esc(t.description)+'</p><div class="ttags">'+t.expertise.slice(0,4).map(x=>'<span>'+esc(x)+'</span>').join('')+'</div></div></article>';
   $('#leadTeachers').innerHTML=D.teachers.filter(t=>t.lead).map(t=>card(t,true)).join('');
   $('#otherTeachers').innerHTML=D.teachers.filter(t=>!t.lead).map(t=>card(t,false)).join('');
 

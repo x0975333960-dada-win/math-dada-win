@@ -399,7 +399,7 @@ window.SITE_DATA = {
   ],
   "teachers": [
     {
-      "name": "田薰老師",
+      "name": "陳力老師",
       "title": "數學科召集人",
       "expertise": [
         "趣味數學",
@@ -409,11 +409,11 @@ window.SITE_DATA = {
       ],
       "description": "以趣味化、生活化的教學方式，讓孩子從遊戲中愛上數學。設計了「數學偵探」「博弈論」「拓撲學」等36堂精選課程，涵蓋數與代數、圖形與幾何、統計與機率、邏輯推理等七大領域。",
       "credentials": [
-        "高雄師範大學數學所碩士班",
+        "台南大學教育系研究所",
         "現任志成數學團隊講師",
         "深耕趣味數學教育多年"
       ],
-      "photo": "assets/teachers/tianxun.webp",
+      "photo": "assets/teachers/chenli.webp",
       "lead": true
     },
     {
@@ -476,7 +476,7 @@ window.SITE_DATA = {
       ],
       "description": "化身數學福爾摩斯，用邏輯推理破解懸疑案件。專精於「招聘數學偵探」「必勝的數學套路」「博弈論」等邏輯推理系列課程。",
       "credentials": [
-        "高雄師範大學數學所碩士",
+        "高雄師範大學數學系研究所",
         "擅長情境式邏輯教學"
       ],
       "photo": "assets/teachers/guanda.webp",
@@ -492,11 +492,29 @@ window.SITE_DATA = {
       ],
       "description": "專精於奧數競賽培訓，從基礎數字遊戲到進階競賽解題，激發學生的數學潛能。帶領學生挑戰「會魔法的算式」「邪惡的數字陷阱」等課程。",
       "credentials": [
-        "美國AMC競賽全球前1%",
         "台灣大學機械系",
+        "成功大學醫學院",
+        "美國AMC競賽全球前1%",
         "奧數競賽專業培訓經驗"
       ],
       "photo": "assets/teachers/jiying.webp",
+      "lead": false,
+      "headline": "台灣大學機械系・成功大學醫學院・美國AMC競賽全球前1%"
+    },
+    {
+      "name": "宥朋老師",
+      "title": "數學教師",
+      "expertise": [
+        "邏輯推理",
+        "解題策略",
+        "驗算習慣"
+      ],
+      "description": "醫學系訓練出的嚴謹思維，用在數學上就是「一步步拆解、逐條驗證」。帶孩子從題目線索出發，把想法說清楚、把答案驗算到位，養成面對難題不慌的解題習慣。",
+      "credentials": [
+        "成功大學醫學系",
+        "擅長引導式解題與邏輯表達"
+      ],
+      "photo": "",
       "lead": false
     },
     {
