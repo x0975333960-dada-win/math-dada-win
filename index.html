@@ -18,6 +18,7 @@
 <link rel="artifact-thumbnail" href="og-image.jpg">
 <link rel="stylesheet" href="assets/style.css">
 <style>.bookcta .bc-lead{font-size:14px;color:var(--muted);margin:0 0 14px}.bc-opt{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;background:#071527;margin-bottom:10px}.bc-opt b{color:var(--text);font-size:15px}.bc-opt span{font-size:13px;color:var(--muted)}.bookcta .bc-opt+.bc-lead{margin-top:16px}.loc-actions a.formlink{background:rgba(255,138,0,.12);border-color:rgba(255,138,0,.4);color:var(--orange);font-weight:700}.kit-visual{height:auto;aspect-ratio:4/3}.kit-visual svg{max-height:88%}.kit-photo{background:#0b1a33;display:block}.kit-photo img{width:100%;height:100%;object-fit:cover;display:block}#leadTeachers.single{grid-template-columns:1fr}</style>
+<style>.mset{border:0;padding:0;margin:0 0 16px}.mset legend{font-size:12px;color:var(--muted);margin-bottom:6px}.bookform i{font-style:normal;color:var(--orange);font-size:11px}.mpill{display:block;margin:0 0 8px!important;cursor:pointer}.mpill input{position:absolute;opacity:0;width:1px;height:1px}.mpill span{display:flex;flex-direction:column;padding:10px 14px;border:1px solid var(--line2);border-radius:12px;background:#071527;color:var(--text);font-size:14px}.mpill small{color:var(--muted);font-size:12px}.mpill input:checked+span{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,.12)}.mpill input:focus-visible+span{outline:2px solid var(--cyan)}.mrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.mrow{grid-template-columns:1fr}}.magree{display:flex!important;gap:10px;align-items:flex-start;font-size:13px!important;color:var(--text)!important}.magree input{width:18px!important;height:18px;margin-top:3px!important;flex:none}.mhp{position:absolute!important;left:-9999px;width:1px!important;height:1px}.bookform .bad{border-color:var(--red)!important}.mferr{color:var(--red);font-size:13px;margin:0 0 10px}.mfdone{padding:8px 0;outline:none}.mfdone h3{margin:0 0 8px;color:var(--cyan)}.mfdone.bad h3{color:var(--red)}.mfdone p{color:var(--text);margin:0 0 14px}</style>
 </head>
 <body>
 
@@ -157,14 +158,32 @@
     <div class="bookpoints"><div><svg><use href="#i-check"/></svg> 見識大螢幕互動課實際進行方式</div><div><svg><use href="#i-check"/></svg> 帶一份 A4 實作教材回家試試看</div><div><svg><use href="#i-check"/></svg> 依孩子興趣推薦路線，不必先決定整套</div></div>
     <div class="linebox"><div class="line-placeholder"><svg><use href="#i-phone"/></svg><strong>想直接問？打給我們</strong></div><p>週一至週五 14:00–22:00，撥 <a href="tel:062085709">06-2085709</a> 或 <a href="tel:062085121">06-2085121</a>，由專人協助安排體驗時段。</p></div>
   </div>
-  <div class="bookform bookcta">
+  <div class="bookform">
     <div class="formhead"><svg><use href="#i-spark"/></svg> 線上報名表</div>
-    <p class="bc-lead">約 2 分鐘填完，可選擇：</p>
-    <div class="bc-opt"><b>預約 90 分鐘體驗課</b><span>推薦先體驗，再決定路線</span></div>
-    <div class="bc-opt"><b>正式營隊報名</b><span>領取 A5 探險護照，正式啟航</span></div>
-    <p class="bc-lead">表單裡會請你選上課據點與想探索的路線，還不確定也沒關係，老師會依孩子年級協助推薦。</p>
-    <a class="btn btn-block formlink" href="https://docs.google.com/forms/d/e/1FAIpQLSfD_CTDfrcNU2T7Jo8W89xRsFgW3OmkWDczmLRWegr_O1ofkw/viewform" target="_blank" rel="noopener">開啟線上報名表 <svg><use href="#i-arrow"/></svg></a>
-    <p class="privacy">資料僅供分校聯繫報名使用，不會提供給第三方。也可以直接撥打 06-2085709 由專人協助。</p>
+    <form id="mform" novalidate>
+      <fieldset class="mset"><legend>報名類型 <i>必填</i></legend>
+        <label class="mpill"><input type="radio" name="kind" value="預約 90 分鐘體驗課" checked><span>預約 90 分鐘體驗課<small>推薦先體驗，再決定路線</small></span></label>
+        <label class="mpill"><input type="radio" name="kind" value="正式營隊報名"><span>正式營隊報名<small>領取 A5 探險護照，正式啟航</small></span></label>
+      </fieldset>
+      <label>上課據點 <i>必填</i><select name="loc" required><option value="">請選擇離家最近的據點</option></select></label>
+      <fieldset class="mset"><legend>想探索的路線</legend><div id="mroutes"></div></fieldset>
+      <div class="mrow">
+        <label>孩子姓名／暱稱 <i>必填</i><input name="kid" autocomplete="off" placeholder="例如：小宇"></label>
+        <label>孩子年級 <i>必填</i><select name="grade" required><option value="">請選擇</option><option>國小三年級</option><option>國小四年級</option><option>國小五年級</option><option>國小六年級</option><option>準國一／其他年級</option></select></label>
+      </div>
+      <div class="mrow">
+        <label>家長稱呼 <i>必填</i><input name="parent" autocomplete="name" placeholder="例如：王爸爸"></label>
+        <label>聯絡電話 <i>必填</i><input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0912-345-678 或 06-xxxxxxx"></label>
+      </div>
+      <label>方便接聽電話的時段<select name="ctime"><option>不限時段</option><option>平日 14:00–17:00</option><option>平日 17:00–21:00</option><option>週末時段</option></select></label>
+      <label>想問的事（選填）<textarea name="note" rows="2" placeholder="例如：有兩位孩子想一起報名"></textarea></label>
+      <label class="magree"><input type="checkbox" name="agree"><span>我同意分校以我填的資料聯絡本次數學探險營報名事宜，不用於其他用途，也不提供給第三方；資料保存 12 個月。</span></label>
+      <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="mhp">
+      <p class="mferr" id="mferr" role="alert" hidden></p>
+      <button class="btn btn-block" type="submit">送出報名</button>
+      <p class="privacy">正式營隊報名的接送與緊急聯絡資料，由分校主任來電時一併確認。也可以直接撥打 06-2085709 由專人協助。</p>
+    </form>
+    <div class="mfdone" id="mfdone" hidden tabindex="-1"><h3 id="mfdoneTitle"></h3><p id="mfdoneMsg"></p><button class="btn btn-ghost btn-sm" type="button" id="mfagain">回到表單</button></div>
   </div>
 </div></section>
 </main>
@@ -176,6 +195,7 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/form-config.js"></script>
+<script src="assets/signup.js" defer></script>
 <script>
 (function(){
   const D=window.SITE_DATA,$=(s,r=document)=>r.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -211,7 +231,7 @@
   renderCourses();
   function openCourse(no){
     const c=D.courses.find(x=>x.no===no);if(!c)return;
-    $('#modalBody').innerHTML='<img class="modal-img" src="'+c.image+'" alt="'+esc(c.title)+'"><div class="modal-meta"><span>路線 '+c.route+'　#'+c.no+'</span><span>'+esc(c.category)+'</span></div><h2 id="modalTitle">'+esc(c.title)+'</h2><p class="modal-story">'+esc(c.story)+'</p><div class="modal-gain"><b>核心學習</b><p>'+esc(c.learn)+'</p><b>對應能力</b><p>'+esc(c.ability)+'</p><b>孩子收穫</b><p>'+esc(c.gain)+'</p></div><a class="btn btn-block formlink" href="'+FORM_URL+'" target="_blank" rel="noopener">報名探險營 '+icon('arrow')+'</a>';
+    $('#modalBody').innerHTML='<img class="modal-img" src="'+c.image+'" alt="'+esc(c.title)+'"><div class="modal-meta"><span>路線 '+c.route+'　#'+c.no+'</span><span>'+esc(c.category)+'</span></div><h2 id="modalTitle">'+esc(c.title)+'</h2><p class="modal-story">'+esc(c.story)+'</p><div class="modal-gain"><b>核心學習</b><p>'+esc(c.learn)+'</p><b>對應能力</b><p>'+esc(c.ability)+'</p><b>孩子收穫</b><p>'+esc(c.gain)+'</p></div><a class="btn btn-block formlink" href="'+FORM_URL+'">報名探險營 '+icon('arrow')+'</a>';
     $('#modal').hidden=false;document.body.classList.add('locked');
   }
   function closeModal(){$('#modal').hidden=true;document.body.classList.remove('locked');}
@@ -223,7 +243,7 @@
   $('#leadTeachers').innerHTML=D.teachers.filter(t=>t.lead).map(t=>card(t,true)).join('');
   $('#otherTeachers').innerHTML=D.teachers.filter(t=>!t.lead).map(t=>card(t,false)).join('');
 
-  $('#locGrid').innerHTML=D.locations.map(l=>'<article class="loccard" data-key="'+l.key+'"><div class="loc-head"><span class="loc-pin">'+icon('pin')+'</span><div><h3>'+esc(l.name)+'</h3><span>'+esc(l.district)+'　·　台南</span></div></div><p>'+esc(l.address)+'</p><div class="loc-actions"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.address)+'" target="_blank" rel="noopener">導航 '+icon('arrow')+'</a><a class="formlink" href="'+FORM_URL+'" target="_blank" rel="noopener">報名此據點 '+icon('arrow')+'</a></div></article>').join('');
+  $('#locGrid').innerHTML=D.locations.map(l=>'<article class="loccard" data-key="'+l.key+'"><div class="loc-head"><span class="loc-pin">'+icon('pin')+'</span><div><h3>'+esc(l.name)+'</h3><span>'+esc(l.district)+'　·　台南</span></div></div><p>'+esc(l.address)+'</p><div class="loc-actions"><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(l.address)+'" target="_blank" rel="noopener">導航 '+icon('arrow')+'</a><a class="formlink" href="'+FORM_URL+'">報名此據點 '+icon('arrow')+'</a></div></article>').join('');
   $('#qaList').innerHTML=D.qa.map((x,i)=>'<details><summary><span class="qno">Q'+(i+1)+'</span>'+esc(x.q)+'<span class="qchev">'+icon('chev')+'</span></summary><div>'+esc(x.a)+'</div></details>').join('');
 
   if('IntersectionObserver' in window){const links=$$('.navlinks a');const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id));}),{rootMargin:'-45% 0px -50% 0px'});$$('main section[id]').forEach(s=>io.observe(s));}
